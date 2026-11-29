@@ -1,10 +1,16 @@
-server.js 
 const express = require("express");
 const { verifyAgentId } = require("./src/verification");
 const app = express();
 
 app.use(express.json());
+app.post("/verify-agent", (req, res) => {
+    const result = verifyAgentId(req.body.agentId);
 
+    res.json({
+        project: "SharedLedger",
+        verification: result
+    });
+});
 app.get("/", (req, res) => {
   res.json({
     project: "SharedLedger",
